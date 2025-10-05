@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "CI Commit Extractor",
+  "version": "1.0.0",
+  "icons": { "128": "icon.png" },
+  "description": "Extract commit links and titles from the current page (or a saved HTML file) and format them like the Python script.",
+  "action": {
+    "default_title": "Extract commits",
+    "default_popup": "popup.html",
+    "default_icon": {
+        "16": "icon.png",
+	"32": "icon.png"
+    }
+  },
+  "permissions": ["activeTab", "scripting", "clipboardWrite"],
+  "host_permissions": ["<all_urls>"]
+}
+

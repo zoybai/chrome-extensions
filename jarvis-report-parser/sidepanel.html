@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Jarvis Report Parser</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Jarvis Report Parser</h1>
+
+      <div class="field">
+        <label for="commit">Commit ID</label>
+        <input id="commit" type="text" placeholder="e.g., c16f25e7" />
+      </div>
+
+      <div class="field">
+        <label for="testcases">Testcase keywords (comma-separated)</label>
+        <input id="testcases" type="text" placeholder="e.g., amdsmitst,rsmitst" />
+      </div>
+
+      <div class="row" style="align-items:center;">
+        <button id="parseBtn">Parse current page</button>
+        <div class="field" style="margin-bottom: 0;">
+          <label for="concurrency">Concurrency</label>
+          <select id="concurrency">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4" selected>4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+          </select>
+        </div>
+        <label style="margin-left:auto;">
+          <input id="keepHitTabs" type="checkbox" checked />
+          Keep HIT tabs open
+        </label>
+      </div>
+
+      <div class="field" style="margin-top: 10px;">
+        <label for="urlFilter">URL Filter</label>
+        <input id="urlFilter" type="text" value="#/reports/" />
+      </div>
+      
+      <div id="status" class="status" style="margin-top:6px;"></div>
+
+      <div class="progress" aria-label="Parsing progress">
+        <div id="progBar" class="bar"></div>
+      </div>
+      <div id="progTxt" class="progress-text">0 / 0</div>
+
+      <div class="results">
+        <h3>Filtered Links</h3>
+        <ul id="filteredList" class="links"></ul>
+        <button id="openAll" class="hidden">Open all filtered</button>
+
+        <div id="downloads" class="downloads hidden" style="margin-top:10px;">
+          <a id="csvLink" download="jarvis_results.csv">Download CSV</a>
+          &nbsp;•&nbsp;
+          <a id="jsonLink" download="jarvis_results.json">Download JSON</a>
+        </div>
+      </div>
+
+      <div class="debug">
+        <h3>Debug</h3>
+        <label><input id="dbgEnabled" type="checkbox" checked> Enable debug logs (global)</label><br/>
+        <label><input id="dbgVerbose" type="checkbox" checked> Verbose traces (function entry/exit)</label><br/>
+        <label><input id="dbgMirror"  type="checkbox" checked> Mirror logs to panel</label>
+        <hr style="margin:10px 0;border:none;border-top:1px solid #eee;">
+        <div class="muted" style="margin-bottom:6px;">Advanced</div>
+        <label><input id="dbgLogMisses" type="checkbox" checked> Log MISS pages</label><br/>
+        <div class="row" style="margin-top:6px;">
+          <label>Row dump:
+            <select id="dbgRowsMode">
+              <option value="all" selected>All rows</option>
+              <option value="first">First N</option>
+              <option value="none">None</option>
+            </select>
+          </label>
+          <label>N <input id="dbgRowsLimit" type="number" min="0" value="0" style="width:64px;"></label>
+          <label>Cell limit <input id="dbgCellLimit" type="number" min="20" value="1000" style="width:80px;"></label>
+        </div>
+        <div id="debugPane" class="muted"></div>
+      </div>
+    </div>
+
+    <script src="logger.js"></script>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
